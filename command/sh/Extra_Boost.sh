@@ -194,6 +194,9 @@ adb shell setprop debug.sf.enable_vsync_immed 1
 adb shell setprop debug.choreographer.low_latency 1
 adb shell setprop debug.choreographer.zero_jitter 1
 adb shell settings put global enable_app_draw_immediate 1
+adb shell settings put global render.enable_gpu_scaling true
+adb shell setprop debug.sf.early_phase_limit 12
+adb shell setprop debug.sf.latch_unsignaled 1
 
 adb shell settings put global persist.hvdcp.allow_opti 1
 adb shell settings put global persist.vendor.usb.hvdcp.detect true
