@@ -15,9 +15,10 @@ adb shell settings put global persist.zygote.preload_threads 2
 adb shell settings put global persist.sys.dalvik.multithread true
 adb shell settings put global persist.sys.dalvik.hyperthreading true
 adb shell settings put system multicore_packet_scheduler 1
-adb shell setprop debug.cpurend.vsync false
+adb shell setprop debug.cpurend.vsync true
+adb shell setprop debug.gpurend.vsync true
 adb shell settings put global apm_enhancement_enabled 1
-adb shell settings put global persist.sys.whetstone.level 0
+adb shell settings put global persist.sys.whetstone.level 1
 adb shell settings put global vendor.perf.workloadclassifier.enable true
 adb shell settings put global dev.pm.dyn_samplingrate 1
 adb shell settings put global persist.sys.miui_sptm.enable true
@@ -30,14 +31,14 @@ adb shell settings put global persist.vendor.qcomsysd.enabled 0
 adb shell settings put global persist.device_config.runtime_native.use_app_image_startup_cache true
 adb shell settings put global persist.device_config.runtime_native_boot.pin_camera false
 adb shell settings put global persist.vendor.camera.realtimethread 1
-adb shell settings put global sched.colocate.enable 1
+adb shell settings put global sched.colocate.enable 0
 adb shell settings put global sys.config.phone_start_early true
 adb shell device_config put activity_manager uses_weight true
 adb shell setprop debug.OVRManager.cpuLevel 2
-adb shell setprop debug.cpuprio 20
+adb shell setprop debug.cpuprio 0
 adb shell setprop debug.mtk_tflite.target_nnapi 33
 adb shell setprop debug.disable_sched_boost false
-adb shell setprop debug.enable.gamed 1
+adb shell setprop debug.enable.gamed 0
 adb shell setprop debug.enable.hwacc 1
 adb shell setprop debug.smart_scheduling 1
 adb shell setprop debug.qcom.hw_haplite 1
@@ -51,20 +52,20 @@ adb shell setprop debug.sched.colocate.enable 1
 adb shell setprop debug.singlecore.processing 0
 adb shell setprop debug.threadedOpt 1
 adb shell settings put system thread_priority_highest FOREGROUND
-adb shell setprop debug.qualcomm.perf_coex 1
+adb shell setprop debug.qualcomm.perf_coex 0
 adb shell settings put global persist.sys.cpu.governor schedutil
 adb shell settings put global persist.sys.gpu.governor simple_ondemand
 adb shell settings put global persist.cpu.ondemand.enable 0
 adb shell settings put global persist.cpu.gov.performance schedutil
 adb shell settings put global vendor.skip.init 0
-adb shell settings put global vendor.perf.iop_v3.enable 1
-adb shell setprop debug.gpu.render.async true
+adb shell settings put global vendor.perf.iop_v3.enable 0
+adb shell setprop debug.gpu.render.async false
 adb shell settings put global uclamp_min_high_scheduling_group 25
 adb shell settings put global uclamp_min_top_app 30
 adb shell settings put global uclamp_min_latency_sensitive 40
-adb shell settings put global cpu_gpu_render_bridge_mode 1
+adb shell settings put global cpu_gpu_render_bridge_mode 0
 adb shell settings put global vendor.perf.test_avc 0
-adb shell settings put global vendor.perf.bgt.enable 1
+adb shell settings put global vendor.perf.bgt.enable 0
 adb shell settings put system --user 0 tran_cpupower_mode 0
 adb shell settings put global persist.sys.cpu_perf_mode 0
 adb shell settings put global sys.init.perf_lsm_hooks 0
@@ -164,7 +165,7 @@ adb shell settings put global MIN_CRASH_INTERVAL false
 adb shell settings put secure tap_duration_threshold 0.0
 adb shell settings put secure touch_blocking_period 0.0
 adb shell settings put system persist.vendor.qti.inputopts.enable true
-adb shell settings put system persist.ts.rtmakeup true
+adb shell settings put system persist.ts.rtmakeup false
 adb shell settings put system persist.qfp.capacitive_enabled 1
 
 adb shell settings put system tube_amp_effect 0
@@ -279,13 +280,13 @@ adb shell settings put global sys.use_fifo_ui 0
 adb shell settings put global persist.sys.cpu.renderthreads 3
 adb shell setprop debug.hwui.render_thread true
 adb shell settings put global persist.sys.disable_skia_path_ops false
-adb shell setprop debug.skia.max_memory_usage_mb 768
-adb shell setprop debug.hwui.drop_shadow_cache_size 40
-adb shell setprop debug.hwui.texture_cache_size 200
-adb shell setprop debug.hwui.gradient_cache_size 32
+adb shell setprop debug.skia.max_memory_usage_mb 112
+adb shell setprop debug.hwui.drop_shadow_cache_size 8
+adb shell setprop debug.hwui.texture_cache_size 96
+adb shell setprop debug.hwui.gradient_cache_size 4
 adb shell setprop debug.hwui.path_cache_size 32
-adb shell setprop debug.hwui.shape_cache_size 20
-adb shell setprop debug.hwui.layer_cache_size 64
+adb shell setprop debug.hwui.shape_cache_size 8
+adb shell setprop debug.hwui.layer_cache_size 48
 adb shell setprop debug.hwui.enable_f16 true
 adb shell setprop debug.hwui.enable_partial_updates true
 adb shell setprop debug.skia.threaded_mode true
@@ -402,33 +403,33 @@ adb shell setprop debug.sf.send_early_power_session_hint true
 adb shell setprop debug.surface_flinger.protected_contents false
 adb shell setprop debug.sf.enable_layer_caching true
 adb shell setprop debug.sf.enable_gl_backpressure 1
-adb shell setprop debug.sf.perf_fps_early_gl_phase_offset_ns 5000000
-adb shell setprop debug.surface_flinger.vsync_event_phase_offset_ns 1500000
-adb shell setprop debug.surface_flinger.vsync_sf_event_phase_offset_ns 1500000
-adb shell setprop debug.sf.early_app_phase_offset_ns 250000
-adb shell setprop debug.sf.early_gl_app_phase_offset_ns 7500000
-adb shell setprop debug.sf.early_gl_phase_offset_ns 1500000
-adb shell setprop debug.sf.early_phase_offset_ns 250000
-adb shell setprop debug.sf.high_fps_early_gl_phase_offset_ns 6500000
-adb shell setprop debug.sf.high_fps_early_phase_offset_ns 6100000
-adb shell setprop debug.sf.high_fps_late_app_phase_offset_ns 1000000
-adb shell setprop debug.sf.phase_offset_threshold_for_next_vsync_ns 6000000
-adb shell setprop debug.sf.early.app.duration 7500000
-adb shell setprop debug.sf.early.sf.duration 4000000
-adb shell setprop debug.sf.earlyGl.app.duration 7500000
-adb shell setprop debug.sf.earlyGl.sf.duration 5000000
-adb shell setprop debug.sf.late.app.duration 8333333
-adb shell setprop debug.sf.late.sf.duration 6000000
+adb shell setprop debug.sf.use_phase_offsets_as_durations 1
+adb shell setprop debug.sf.enable_advanced_sf_phase_offset 1
+adb shell setprop debug.sf.late.sf.duration 6333333
+adb shell setprop debug.sf.late.app.duration 10333333
 adb shell setprop debug.sf.hwc.min.duration 2000000
-adb shell setprop debug.sf.region_sampling_timer_timeout_ns 200000000
-adb shell setprop debug.sf.region_sampling_period_ns 200000000
+adb shell setprop debug.sf.early.sf.duration 8333333
+adb shell setprop debug.sf.early.app.duration 12500000
+adb shell setprop debug.sf.earlyGl.sf.duration 10500000
+adb shell setprop debug.sf.earlyGl.app.duration 14500000
 adb shell setprop debug.renderengine.frame_interval_ns 8333333
 adb shell setprop debug.hwui.frame_time_budget_ns 8333333
-adb shell settings put global present_time_offset_from_vsync_ns 500000
-adb shell setprop debug.sf.present_time_offset_ns 500000
+adb shell settings put global present_time_offset_from_vsync_ns 0
+adb shell setprop debug.sf.present_time_offset_ns 0
+adb shell setprop debug.sf.region_sampling_timer_timeout_ns 300000000
+adb shell setprop debug.sf.region_sampling_period_ns 300000000
+adb shell setprop debug.sf.phase_offset_threshold_for_next_vsync_ns 8333333
+adb shell setprop debug.surface_flinger.vsync_event_phase_offset_ns 1000000
+adb shell setprop debug.surface_flinger.vsync_sf_event_phase_offset_ns 2000000
+adb shell setprop debug.sf.high_fps_late_app_phase_offset_ns 1000000
+adb shell setprop debug.sf.high_fps_early_phase_offset_ns 1000000
+adb shell setprop debug.sf.high_fps_early_gl_phase_offset_ns 1500000
+adb shell setprop debug.sf.perf_fps_early_gl_phase_offset_ns 1500000
+adb shell setprop debug.sf.early_phase_offset_ns 1000000
+adb shell setprop debug.sf.early_app_phase_offset_ns 1000000
+adb shell setprop debug.sf.early_gl_phase_offset_ns 1500000
+adb shell setprop debug.sf.early_gl_app_phase_offset_ns 1500000
 adb shell setprop debug.sf.disable_backpressure 0
-adb shell setprop debug.sf.enable_advanced_sf_phase_offset 0
-adb shell setprop debug.sf.use_phase_offsets_as_durations 1
 adb shell setprop debug.sf.disable_client_composition_cache 0
 adb shell setprop debug.sf.treat_170m_as_sRGB 0
 adb shell setprop debug.sf.latch_unsignaled 0
@@ -480,7 +481,7 @@ adb shell setprop debug.disable_client_composition_cache 0
 adb shell setprop debug.forceAutoTextureCompression 1
 adb shell setprop debug.hwc.dynThreshold 3.5
 adb shell setprop debug.hwc.dynThresholdYuv 2.0
-adb shell setprop debug.gles.layers EGL_KHR_gl_texture_cubemap_image,EGL_KHR_gl_texture_3D_image,EGL_KHR_gl_renderbuffer_image
+adb shell setprop debug.gles.layers ''
 adb shell setprop debug.hwc.swapchain 1
 adb shell setprop debug.hwc.debug_composition_cache 0
 adb shell setprop debug.hwui.disable_gpu_cache false
@@ -500,7 +501,7 @@ adb shell setprop debug.hwc.force_gpu 0
 adb shell setprop debug.hwc.winupdate 1
 adb shell setprop debug.hwui.use_d2d 1
 adb shell setprop debug.hwui.use_d2d_for_layer_draws 1
-adb shell setprop debug.hwui.use_gl_surface_for_screenshots 0
+adb shell setprop debug.hwui.use_gl_surface_for_screenshots 1
 adb shell setprop debug.mdpcomp.4k2kSplit 1
 adb shell setprop debug.qsg_renderer qsggl
 adb shell setprop debug.renderer.process 1
@@ -519,7 +520,7 @@ adb shell settings put global persist.sys.gpu.rendering true
 adb shell settings put global gpu_texture_cache_size 96
 adb shell settings put global hardware_accelerated_graphics_decoding 1
 adb shell settings put global gpu_mode 1
-adb shell settings put global gpu.memory_limit 128
+adb shell settings put global gpu.memory_limit 448
 adb shell settings put global gpu.compute_mode multi
 adb shell settings put global render.enable_gpu_scaling false
 adb shell setprop debug.fps.divisor 1
@@ -564,7 +565,7 @@ adb shell setprop debug.renderengine.blur_algorithm false
 adb shell setprop debug.renderengine.capture_filename ''
 adb shell setprop debug.renderengine.restore_blur_step false
 adb shell setprop debug.renderengine.graphite_preview_optin true
-adb shell setprop debug.sf.hwc_service_name drmfb
+adb shell setprop debug.sf.hwc_service_name ''
 adb shell setprop debug.sf.enable_hwc_vds 0
 adb shell settings put global persist.sys.rendercomposer.enable true
 adb shell setprop debug.hwui.anim_pipeline adaptive
@@ -580,7 +581,7 @@ adb shell settings put global wallpaper_display_optimization 1
 adb shell settings put global wallpaper_render_priority 0
 adb shell settings put global compositor_jank_ignore true
 adb shell settings put global render_engine_retries 0
-adb shell settings put global vsync_skew_control 0
+adb shell settings put global vsync_skew_control 1
 adb shell settings put global display_vsync_smoothness_boost 0
 adb shell settings put global dynamic_render_task_control 1
 adb shell settings put global dynamic_thread_priority_control 1
@@ -599,7 +600,7 @@ adb shell settings put global animation_frame_hold_force 0
 adb shell settings put global hwui_frame_defer_disable 0
 adb shell settings put global buffer_hold_full_render 0
 adb shell settings put global render_thread_draw_queue_extend 0
-adb shell settings put global input_frame_sync_resolution normal
+adb shell settings put global input_frame_sync_resolution adaptive
 adb shell settings put global system_frame_policy_persisted 0
 adb shell settings put global com.android.graphics.surfaceflinger.flags.graphite_renderengine true
 adb shell settings put global com.android.graphics.surfaceflinger.flags.multithreaded_present true
@@ -662,7 +663,7 @@ adb shell setprop debug.sf.max_frame_rate 120
 adb shell setprop debug.javafx.animation.framerate 120.0
 adb shell setprop debug.oculus.refreshRate 120.0
 adb shell setprop debug.redroid.fps 120.0
-adb shell setprop debug.sf.frame_rate_multiple_threshold 90
+adb shell setprop debug.sf.frame_rate_multiple_threshold 120
 adb shell settings put global max_refresh_rate 120.0
 adb shell settings put global user_refresh_rate 120.0
 adb shell settings put global peak_refresh_rate 120.0
@@ -704,7 +705,7 @@ adb shell setprop debug.hwc.asyncdisetprop 0
 adb shell setprop debug.sf.vsync.native 1
 adb shell setprop debug.hwc.fakevsync 0
 adb shell setprop debug.sf.recompute_visible_regions 0
-adb shell setprop debug.sf.enable_advanced_dithering 1
+adb shell setprop debug.sf.enable_advanced_dithering 0
 adb shell setprop debug.sf.predict_composition_strategy 0
 adb shell setprop debug.hwui.jank_threshold 100
 adb shell setprop debug.hwui.enable_buffer_queue_pacing 1
@@ -962,7 +963,7 @@ adb shell setprop debug.hwui.show_layer_bounds 0
 adb shell setprop debug.hwui.overdraw false
 adb shell setprop debug.hwui.trace 0
 adb shell setprop debug.hwui.force_gpu_for_layer_tests 0
-adb shell setprop debug.perfhudes 1
+adb shell setprop debug.perfhudes 0
 adb shell setprop debug.hwui.use_gl_trace 0
 adb shell settings put global gpu_debug_layers 0
 adb shell setprop debug.hwc.logvsync 0
@@ -1021,9 +1022,9 @@ adb shell settings put global netstats_store_files_in_apexdata false
 adb shell settings put global netstats_import_legacy_target_attempts 0
 adb shell settings put global persist.ims.disableADBLogs 1
 adb shell settings put global persist.ims.disableDebugLogs 1
-adb shell settings put global persist.ims.disableQXDMLogs 0
-adb shell settings put global persist.ims.disableIMSLogs 0
-adb shell settings put global persist.ims.enableADBLogs 0
+adb shell settings put global persist.ims.disableQXDMLogs 1
+adb shell settings put global persist.ims.disableIMSLogs 1
+adb shell settings put global persist.ims.enableADBLogs 1
 adb shell settings put global persist.ims.enableDebugLogs 0
 adb shell settings put global persist.data.qmi.adb_logmask 0
 adb shell settings put global persist.oem.dump 0
@@ -1220,19 +1221,18 @@ adb shell setprop debug.systemuicompilerfilter everything
 adb shell settings put global dalvik.vm.dex2oat-flags "--compiler-backend=optimizing,--compiler-filter=everything"
 adb shell settings put global dalvik.vm.image-dex2oat-flags --compiler-filter=everything
 adb shell settings put global persist.bg.dexopt.enable true
-adb shell settings put global dalvik.vm.heapgrowthlimit 384m
-adb shell settings put global dalvik.vm.heapstartsize 24m
+adb shell settings put global dalvik.vm.heapstartsize 16m
+adb shell settings put global dalvik.vm.heapgrowthlimit 256m
 adb shell settings put global dalvik.vm.heapsize 512m
-adb shell settings put global dalvik.vm.heaputilization 0.75
-adb shell settings put global dalvik.vm.heaptargetutilization 0.42
-adb shell settings put global dalvik.vm.heapminfree 8m
-adb shell settings put global dalvik.vm.heapmaxfree 56m
+adb shell settings put global dalvik.vm.heaptargetutilization 0.75
+adb shell settings put global dalvik.vm.heapminfree 2m
+adb shell settings put global dalvik.vm.heapmaxfree 16m
 adb shell settings put global dalvik.vm.dex2oat-Xms 64m
 adb shell settings put global dalvik.vm.dex2oat-Xmx 512m
 adb shell settings put global dalvik.vm.appdexformat odex
-adb shell settings put global dalvik.vm.appimageformat lz4
+adb shell settings put global dalvik.vm.appimageformat uncompressed
 adb shell settings put global dalvik.vm.execution-mode fast:jit
-adb shell settings put global dalvik.vm.jmiopts fastinvoke
+adb shell settings put global dalvik.vm.jniopts fastinvoke
 adb shell settings put global dalvik.vm.lockprof.threshold 250
 adb shell settings put global dalvik.vm.dex2oat64.enabled true
 adb shell settings put global dalvik.vm.dexopt.secondary true
@@ -1246,57 +1246,56 @@ adb shell settings put global enable_app_launch_jit_mode 1
 adb shell settings put global disable_compact_dex true
 adb shell setprop debug.usejit true
 
-adb shell settings put global vm.min_free_kbytes 4096
+adb shell settings put global vm.min_free_kbytes 98304
 adb shell settings put global vm.oom_kill_allocating_task 0
 adb shell settings put global vm.panic_on_oom 0
 adb shell settings put global vm.dirty_background_ratio 8
-adb shell settings put global vm.dirty_ratio 64
-adb shell settings put global vm.vfs_cache_pressure 20
+adb shell settings put global vm.dirty_ratio 20
+adb shell settings put global vm.vfs_cache_pressure 100
 adb shell settings put global vm.overcommit_memory 0
 adb shell settings put global vm.lowmem_reserve_ratio 96,96
 adb shell settings put global vm.page-cluster 3
-adb shell settings put global vm.overcommit_ratio 50
+adb shell settings put global vm.overcommit_ratio 75
 adb shell settings put global vm.min_free_order_shift 4
 adb shell settings put global vm.laptop_mode 0
 adb shell settings put global vm.block_dump 0
-adb shell settings put global vm.oom_dump_tasks 1
+adb shell settings put global vm.oom_dump_tasks 0
 adb shell settings put global vm.swappiness 20
-adb shell settings put global vm.dirty_writeback_centisecs 2000
-adb shell settings put global vm.dirty_expire_centisecs 1000
-adb shell settings put global vm.compaction_proactiveness 50
-adb shell settings put global vm.watermark_scale_factor 200
+adb shell settings put global vm.dirty_writeback_centisecs 750
+adb shell settings put global vm.dirty_expire_centisecs 1500
+adb shell settings put global vm.compaction_proactiveness 20
+adb shell settings put global vm.watermark_scale_factor 50
 adb shell settings put global vm.vfs_cache_pressure 75
 
-adb shell settings put global kernel.panic 30
-adb shell settings put global kernel.panic_on_oops 1
-adb shell settings put global kernel.msgmni 2048
+adb shell settings put global kernel.panic 7
+adb shell settings put global kernel.panic_on_oops 0
+adb shell settings put global kernel.msgmni 4096
 adb shell settings put global kernel.msgmax 65536
-adb shell settings put global kernel.random.read_wakeup_threshold 128
-adb shell settings put global kernel.random.write_wakeup_threshold 256
+adb shell settings put global kernel.random.read_wakeup_threshold 64
+adb shell settings put global kernel.random.write_wakeup_threshold 128
 adb shell settings put global kernel.shmmni 4096
-adb shell settings put global kernel.shmall 2097152
-adb shell settings put global kernel.shmmax 268435456
-adb shell settings put global kernel.sem 500,512000,64,2048
+adb shell settings put global kernel.shmall 786432
+adb shell settings put global kernel.shmmax 6442450944
+adb shell settings put global kernel.sem 250,32000,32,128
 adb shell settings put global kernel.sched_features 24189
-adb shell settings put global kernel.hung_task_timeout_secs 30
-adb shell settings put global kernel.sched_latency_ns 1000000
-adb shell settings put global kernel.sched_min_granularity_ns 100000
-adb shell settings put global kernel.sched_wakeup_granularity_ns 2000000
-adb shell settings put global kernel.sched_compat_yield 1
-adb shell settings put global kernel.sched_shares_ratelimit 256000
+adb shell settings put global kernel.hung_task_timeout_secs 0
+adb shell settings put global kernel.sched_latency_ns 6000000
+adb shell settings put global kernel.sched_min_granularity_ns 1000000
+adb shell settings put global kernel.sched_wakeup_granularity_ns 750000
+adb shell settings put global kernel.sched_compat_yield 0
+adb shell settings put global kernel.sched_shares_ratelimit 5000000
 adb shell settings put global kernel.sched_child_runs_first 0
-adb shell settings put global kernel.threads-max 524288
+adb shell settings put global kernel.threads-max 65536
 adb shell settings put global kernel.printk 0,0,0,0
 
 adb shell settings put global fs.lease-break-time 20
 adb shell settings put global fs.file-max 524288
 adb shell settings put global fs.nr_open 1048576
-adb shell settings put global fs.inotify.max_queued_events 32000
+adb shell settings put global fs.inotify.max_queued_events 16384
 adb shell settings put global fs.inotify.max_user_instances 256
-adb shell settings put global fs.inotify.max_user_watches 10240
-adb shell settings put global vold.post_fs_data_done 1 
+adb shell settings put global fs.inotify.max_user_watches 65536
 adb shell settings put global storage_benchmark_interval 604800000
-adb shell settings put global fstrim_mandatory_interval 2592000000
+adb shell settings put global fstrim_mandatory_interval 259200000
 adb shell settings put global sys_storage_cache_max_bytes 524288000
 adb shell settings put global sys_storage_cache_percentage 10
 adb shell settings put global persist.sys.storage_preload 1

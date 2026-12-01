@@ -11,3 +11,4 @@ adb shell setprop debug.hwui.default_renderer skiavkthreaded
 adb shell setprop debug.renderengine.vulkan 1
 adb shell settings put global rendering_type skiavk
 adb shell settings put global persist.sys.ui.rendering skiavk
+adb shell setprop debug.qsg_renderer qsgvk

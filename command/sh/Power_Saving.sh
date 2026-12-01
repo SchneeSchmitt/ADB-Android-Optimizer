@@ -13,6 +13,7 @@ adb shell settings put global android.os.adpf_use_fmq_channel_fixed false
 adb shell settings put global android.os.adpf_fmq_eager_send false
 adb shell settings put global android.os.adpf_hwui_gpu false
 adb shell settings put global adaptive_battery_management_enabled 1
+adb shell setprop debug.sched.colocate.enable 0
 
 adb shell settings put global persist.sys.use_8bpp_alpha 1
 adb shell setprop debug.hwui.enable_f16 false
@@ -43,7 +44,7 @@ adb shell settings put global vendor.pasr.activemode.enabled true
 adb shell setprop debug.hwui.perf_mode 2
 adb shell settings put global hwc.gpu_perf_mode 2
 adb shell setprop debug.sf.perf_mode 2
-adb shell setprop debug.performance.cap 4
+adb shell setprop debug.performance.cap 0
 adb shell settings put global battery_performance_mode 2
 adb shell settings put global dynamic_power_savings_enabled 1
 adb shell settings put global background_power_saving_enable 1
