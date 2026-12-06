@@ -12,3 +12,4 @@ adb shell setprop debug.renderengine.vulkan 1
 adb shell settings put global rendering_type skiavk
 adb shell settings put global persist.sys.ui.rendering skiavk
 adb shell setprop debug.qsg_renderer qsgvk
+adb shell settings put global use_egl_mode 0

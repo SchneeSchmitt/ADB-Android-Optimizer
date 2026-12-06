@@ -7,15 +7,8 @@ adb shell setprop debug.app.performance_restricted true
 adb shell settings put global restricted_device_performance 1,1
 adb shell cmd power set-mode 2
 adb shell setprop debug.performance.tuning 2
-adb shell settings put global android.os.adpf_platform_power_efficiency true
-adb shell settings put global android.os.adpf_gpu_report_actual_work_duration true
-adb shell settings put global android.os.adpf_use_fmq_channel false
-adb shell settings put global android.os.adpf_use_fmq_channel_fixed false
-adb shell settings put global android.os.adpf_fmq_eager_send false
-adb shell settings put global android.os.adpf_hwui_gpu false
+
 adb shell settings put global persist.sys.powmillet.enable true
-adb shell settings put global vendor.power.pasr.enabled true
-adb shell settings put global vendor.pasr.activemode.enabled true
 adb shell settings put global vendor.power.pasr.enabled true
 adb shell settings put global vendor.pasr.activemode.enabled true
 adb shell settings put global battery_performance_mode 0
@@ -37,7 +30,6 @@ adb shell setprop debug.mdpcomp.idletime 6550
 adb shell setprop debug.sf.early_phase_limit 4
 adb shell setprop debug.sf.max_igbp_list_size 8
 adb shell setprop debug.sf.max_igbp_buffers 8
-adb shell setprop debug.sched.colocate.enable 0
 
 adb shell settings put global persist.device_config.activity_manager.use_compaction true
 adb shell settings put global app_standby_enabled 1
@@ -68,13 +60,13 @@ adb shell settings put global adaptive_battery_management_enabled 1
 adb shell settings put global persist.sys.use_8bpp_alpha 1
 adb shell setprop debug.hwui.enable_f16 false
 adb shell settings put global game_driver_settings max_render_ahead 0
-adb shell setprop debug.hwui.skip_empty_damage true
 adb shell setprop debug.rs.precision rs_fp_relaxed
 adb shell settings put global draw_pipeline_resync_frame 0
-adb shell settings put global vendor.hwc.dpp.downscale 2
+adb shell settings put global vendor.hwc.dpp.downscale 3
 adb shell setprop debug.sf.enable_advanced_dithering 0
 adb shell setprop debug.hwui.renderer_mode partial
 adb shell settings put global persist.qfp.wup_display 0
+adb shell setprop debug.hwui.fb_size_percent 85
 
 adb shell settings put global persist.sys.cpu.renderthreads 2
 adb shell setprop debug.hwui.render_thread_count 2
@@ -83,7 +75,7 @@ adb shell setprop debug.rs.max-threads 2
 
 adb shell settings put secure refresh_rate_mode 1
 
-adb shell settings put global persist.zygote.preload_threads 1
+adb shell settings put global persist.zygote.preload_threads 0
 adb shell cmd device_config put runtime_native usap_pool_refill_delay_ms 550
 adb shell cmd device_config put runtime_native usap_pool_size_min 0
 adb shell cmd device_config put runtime_native usap_pool_size_max 0

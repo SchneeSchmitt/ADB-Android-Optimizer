@@ -23,6 +23,7 @@ adb shell setprop debug.sf.enable_advanced_dithering 0
 adb shell setprop debug.sf.predict_composition_strategy 0
 adb shell setprop debug.hwui.renderer_mode partial
 adb shell settings put global wallpaper_power_saver_mode 1
+adb shell setprop debug.hwui.fb_size_percent 70
 
 adb shell settings put global location_mode 1
 
