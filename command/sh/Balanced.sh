@@ -602,7 +602,7 @@ adb shell settings put global animation_frame_hold_force 0
 adb shell settings put global hwui_frame_defer_disable 0
 adb shell settings put global buffer_hold_full_render 0
 adb shell settings put global render_thread_draw_queue_extend 0
-adb shell settings put global input_frame_sync_resolution normal
+adb shell settings put global input_frame_sync_resolution adaptive
 adb shell settings put global system_frame_policy_persisted 0
 adb shell settings put global com.android.graphics.surfaceflinger.flags.graphite_renderengine true
 adb shell settings put global com.android.graphics.surfaceflinger.flags.multithreaded_present true
