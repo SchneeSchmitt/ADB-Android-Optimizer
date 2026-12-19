@@ -50,15 +50,15 @@ adb shell settings put system tran_cpupower_mode 1
 adb shell settings put global sys.trancare.performance.latency 1
 adb shell settings put global sys.perf.boost true
 adb shell settings put global persist.sys.cpu_perf_mode 1
-adb shell setprop debug.mdpcomp.idletime 500
+adb shell setprop debug.mdpcomp.idletime -1
 adb shell settings put global sys.use_fifo_ui 1
 
 adb shell settings put global persist.sys.cpu.governor performance
 adb shell settings put global persist.sys.gpu.governor performance
 adb shell settings put global persist.cpu.gov.performance performance
-adb shell settings put global uclamp_min_high_scheduling_group 50
-adb shell settings put global uclamp_min_top_app 50
-adb shell settings put global uclamp_min_latency_sensitive 60
+adb shell settings put global uclamp_min_high_scheduling_group 20
+adb shell settings put global uclamp_min_top_app 25
+adb shell settings put global uclamp_min_latency_sensitive 35
 
 adb shell settings put global sys_uidcpupower 1
 adb shell settings put global persist.sys.powmillet.enable false
@@ -145,6 +145,7 @@ adb shell setprop debug.sf.pipeline_composition_mode locked
 adb shell setprop debug.gpu.composition_optimization_mode aggressive
 adb shell cmd device_config put surfaceflinger composition_type full
 adb shell cmd device_config put surfaceflinger force_present_hint true
+adb shell setprop debug.threadedOpt 1
 
 adb shell setprop debug.hwui.target_cpu_freq_percent 200
 adb shell setprop debug.hwui.target_cpu_time_percent 200
@@ -240,7 +241,7 @@ adb shell settings put global iop.enable_prefetch_ofr 1
 adb shell settings put global persist.zygote.preload_threads 5
 
 adb shell settings put global sys.usap.enable true
-adb shell setprop debug.ioprio 7
+adb shell setprop debug.ioprio 1
 
 adb shell settings put system is_game_mode 1
 adb shell settings put global persist.sys.force_highendgfx true

@@ -1,11 +1,10 @@
-adb shell settings put global composition.type mdp
-adb shell setprop debug.composition.type mdp
-adb shell settings put global persist.sys.composition.type mdp
-adb shell setprop debug.hwc.composition.type mdp
-adb shell setprop debug.composition.7x27A.type mdp
-adb shell setprop debug.composition.7x25A.type mdp
-adb shell setprop debug.composition.8x25.type mdp
-adb shell setprop debug.mdpcomp.idletime 1000
+adb shell setprop debug.mdpcomp.idletime 700
 adb shell settings put global persist.hwc.mdpcomp.enable true
-adb shell setprop debug.qctwa.statusbar 1
-adb shell settings put global persist.sys.ssr.restart_level 1
+adb shell settings put global persist.vendor.ssr.restart_level ALL_ENABLE
+adb shell settings put global vendor.display.comp_mask 0
+adb shell settings put global vendor.gralloc.disable_ubwc 0
+adb shell settings put global vendor.display.disable_hw_recovery_dump 1
+adb shell settings put global persist.vendor.dpmhalservice.enable 1
+adb shell settings put global persist.sys.gpu.governor msm-adreno-tz
+adb shell settings put global persist.sys.cpu.governor walt
+adb shell settings put global persist.cpu.gov.performance walt
