@@ -29,9 +29,6 @@ adb shell settings put secure location_mode 2
 adb shell settings put global persist.sys.cpu.governor powersave
 adb shell settings put global persist.sys.gpu.governor powersave
 adb shell settings put global persist.cpu.gov.performance powersave
-adb shell settings put global uclamp_min_high_scheduling_group 0
-adb shell settings put global uclamp_min_top_app 0
-adb shell settings put global uclamp_min_latency_sensitive 5
 
 adb shell cmd power set-fixed-performance-mode-enabled false
 adb shell cmd power set-mode 2
@@ -44,7 +41,7 @@ adb shell settings put global vendor.pasr.activemode.enabled true
 adb shell setprop debug.hwui.perf_mode 2
 adb shell settings put global hwc.gpu_perf_mode 2
 adb shell setprop debug.sf.perf_mode 2
-adb shell setprop debug.performance.cap 14
+adb shell setprop debug.performance.cap 12
 adb shell settings put global battery_performance_mode 2
 adb shell settings put global dynamic_power_savings_enabled 1
 adb shell settings put global background_power_saving_enable 1
@@ -130,10 +127,16 @@ adb shell settings put global vendor.hwc.dpp.downscale 4
 adb shell settings put global persist.preload.common 0
 adb shell settings put global persist.zygote.preload_threads 0
 adb shell 'settings put global touch_prestart_opt_config "{featureDisable:false,bgExceptionInterceptDisable:false,touchDownPreStartBlackList:[disable_all_package]}"'
-adb shell cmd device_config put runtime_native usap_pool_refill_delay_ms 2000
-adb shell cmd device_config put runtime_native usap_pool_size_min 0
-adb shell cmd device_config put runtime_native usap_pool_size_max 0
 adb shell setprop debug.ioprio 6
+
+adb shell device_config put runtime_native usap_pool_enabled true
+adb shell device_config put runtime_native usap_pool_size_max 2
+adb shell device_config put runtime_native usap_pool_size_min 1
+adb shell settings put global usap_refill_threshold 1
+adb shell device_config put runtime_native usap_pool_refill_delay_ms 5000
+adb shell settings put global usap_prefer_idle true
+adb shell settings put global usap_priority_boost false
+adb shell settings put global usap_aggressive_refill false
 
 adb shell settings put global persist.sys.cpu.renderthreads 1
 adb shell setprop debug.hwui.render_thread_count 1
@@ -150,3 +153,22 @@ adb shell setprop debug.rs.default-CPU-buffer 16384
 adb shell setprop debug.rs.default-CPU-driver 0
 adb shell setprop debug.rs.default-GPU-driver 1
 adb shell setprop debug.rs.precision rs_fp_relaxed
+
+adb shell settings put secure doze_enabled 0
+adb shell settings put secure doze_pulse_on_double_tap 0
+adb shell settings put system aod_mode 0
+adb shell settings put system aod_tap_to_show_mode 0
+adb shell settings put global doze.display.supported false
+adb shell settings put global doze.pulse.notifications false
+adb shell settings put global doze.pulse.brightness 1
+adb shell settings put global doze.pulse.delay.in 0
+adb shell settings put global doze.pulse.duration.in 0
+adb shell settings put global doze.pulse.duration.out 0
+adb shell settings put global doze.pulse.duration.visible 0
+adb shell settings put global light_after_inactive_to 30000
+adb shell settings put global light_idle_to 600000
+adb shell settings put global light_max_idle_to 1800000
+adb shell settings put global inactive_to 600000
+adb shell settings put global sensing_to 0
+adb shell settings put global locating_to 0
+adb shell settings put global motion_inactive_to 300000

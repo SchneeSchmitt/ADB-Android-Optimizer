@@ -37,7 +37,7 @@ adb shell settings put global perf_profile_gpu high
 adb shell settings put global persist.vendor.power.high_perf 1
 adb shell settings put global persist.sys.power.high_perf_mode 1
 adb shell settings put global persist.sys.boost.performance 1
-adb shell setprop debug.qualcomm.perf_coex 0
+adb shell setprop debug.qualcomm.perf_coex 2
 adb shell settings put global vendor.perf.performancemode.support 1
 adb shell settings put global android.os.adpf_platform_power_efficiency false
 adb shell settings put global android.os.adpf_override_power_efficiency true
@@ -146,6 +146,11 @@ adb shell setprop debug.gpu.composition_optimization_mode aggressive
 adb shell cmd device_config put surfaceflinger composition_type full
 adb shell cmd device_config put surfaceflinger force_present_hint true
 adb shell setprop debug.threadedOpt 1
+
+adb shell settings put global persist.sys.cpu.renderthreads 3
+adb shell setprop debug.hwui.render_thread_count 3
+adb shell setprop debug.skia.num_render_threads 3
+adb shell setprop debug.rs.max-threads 3
 
 adb shell setprop debug.hwui.target_cpu_freq_percent 200
 adb shell setprop debug.hwui.target_cpu_time_percent 200

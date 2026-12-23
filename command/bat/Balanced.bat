@@ -50,7 +50,7 @@ adb shell setprop debug.performance.disturb false
 adb shell setprop debug.sched.colocate.enable 1
 adb shell setprop debug.singlecore.processing 0
 adb shell settings put system thread_priority_highest FOREGROUND
-adb shell setprop debug.qualcomm.perf_coex 2
+adb shell setprop debug.qualcomm.perf_coex 1
 adb shell settings put global persist.sys.cpu.governor schedutil
 adb shell settings put global persist.sys.gpu.governor mali_ondemand
 adb shell settings put global persist.cpu.ondemand.enable 0
@@ -58,9 +58,9 @@ adb shell settings put global persist.cpu.gov.performance schedutil
 adb shell settings put global vendor.skip.init 0
 adb shell settings put global vendor.perf.iop_v3.enable 0
 adb shell setprop debug.gpu.render.async true
-adb shell settings put global uclamp_min_high_scheduling_group 5
-adb shell settings put global uclamp_min_top_app 8
-adb shell settings put global uclamp_min_latency_sensitive 12
+adb shell settings put global uclamp_min_high_scheduling_group 0
+adb shell settings put global uclamp_min_top_app 0
+adb shell settings put global uclamp_min_latency_sensitive 0
 adb shell settings put global cpu_gpu_render_bridge_mode 0
 adb shell settings put global vendor.perf.test_avc 0
 adb shell settings put global vendor.perf.bgt.enable 0
@@ -107,7 +107,7 @@ adb shell settings put system lab_options_visible 1
 adb shell settings put global package_verifier_enable 0
 adb shell pm uninstall -k --user 0 com.mobiletools.systemhelper
 
-adb shell cmd thermalservice override-status 0
+adb shell cmd thermalservice reset
 adb shell settings put secure game_auto_temperature_control 1
 adb shell pm clear --user 0 com.samsung.android.game.gos
 adb shell settings put system vivo_gamethermal_switch 1
@@ -142,7 +142,6 @@ adb shell settings put global android.database.sqlite.simple_sql_comment_scanner
 adb shell settings put global android.database.sqlite.sqlite_allow_temp_tables true
 adb shell settings put --user 0 global sqlite_compatibility_wal_flags legacy_compatibility_wal_enabled=true,wal_syncmode=NORMAL,truncate_size=2097152
 
-adb shell device_config put activity_manager max_cached_processes 48
 adb shell settings put global max_service_inactivity 900000
 adb shell settings put global content_provider_retain_time 20000
 adb shell settings put global gc_timeout 10000
@@ -159,9 +158,6 @@ adb shell settings put global ACTIVITY_INACTIVE_RESET_TIME 1800000
 adb shell settings put global MAX_RECENT_TASKS 48
 adb shell settings put global MIN_RECENT_TASKS 8
 adb shell settings put global APP_SWITCH_DELAY_TIME 500
-adb shell settings put global MAX_PROCESSES 128
-adb shell settings put global PROC_START_TIMEOUT 10000
-adb shell settings put global CPU_MIN_CHECK_DURATION 300000
 adb shell settings put global GC_TIMEOUT 10000
 adb shell settings put global SERVICE_TIMEOUT 20000
 adb shell settings put global MIN_CRASH_INTERVAL 60000
@@ -326,7 +322,9 @@ adb shell settings put global warmboot.capability 1
 adb shell setprop debug.hwui.profile false
 adb shell setprop debug.hwui.webview_overlays_enabled true
 adb shell settings put global sys.use_fifo_ui 0
-adb shell settings put global persist.sys.cpu.renderthreads 3
+adb shell settings put global persist.sys.cpu.renderthreads 2
+adb shell setprop debug.hwui.render_thread_count 2
+adb shell setprop debug.skia.num_render_threads 2
 adb shell setprop debug.hwui.render_thread true
 adb shell settings put global persist.sys.disable_skia_path_ops false
 adb shell setprop debug.skia.max_memory_usage_mb 240
@@ -339,11 +337,8 @@ adb shell setprop debug.hwui.layer_cache_size 64
 adb shell setprop debug.hwui.enable_f16 true
 adb shell setprop debug.hwui.enable_partial_updates true
 adb shell setprop debug.skia.threaded_mode true
-adb shell setprop debug.hwui.render_thread_count 3
-adb shell setprop debug.skia.num_render_threads 3
 adb shell setprop debug.skia.render_thread_priority -2
 adb shell settings put global persist.sys.gpu.working_thread_priority 2
-adb shell setprop debug.rs.shader SPIR-V
 adb shell settings put global rs.gpu.renderscript 1
 adb shell settings put global enable_gpu_renderer true
 adb shell setprop debug.hwui.target_cpu_time_percent 85
@@ -419,7 +414,7 @@ adb shell settings put global sf.ddms 0
 adb shell setprop debug.sf.enable 1
 adb shell setprop debug.sf.gpuoverlay 0
 adb shell setprop debug.sf.layer_smoothness 0
-adb shell setprop debug.sf.layer_timeout 725
+adb shell setprop debug.sf.layer_timeout 750
 adb shell setprop debug.sf.early_phase_limit 4
 adb shell setprop debug.sf.viewmotion 0
 adb shell setprop debug.sf.swapinterval 1
@@ -487,7 +482,7 @@ adb shell setprop debug.sf.auto_latch_unsignaled true
 adb shell setprop debug.sf.enable_planner_prediction true
 adb shell setprop debug.sf.hwc_hotplug_error_via_neg_vsync 0
 adb shell setprop debug.sf.hwc_hdcp_via_neg_vsync 0
-adb shell setprop debug.sf.layer_caching_active_layer_timeout_ms 720
+adb shell setprop debug.sf.layer_caching_active_layer_timeout_ms 750
 adb shell setprop debug.sf.predict_hwc_composition_strategy 1
 adb shell settings put global persist.sys.sf.native_mode 1
 adb shell device_config put surface_flinger_native_boot max_frame_buffer_acquired_buffers 3
@@ -508,7 +503,7 @@ adb shell settings put global Partial_split 0
 adb shell setprop debug.hwui.enable_bp_cache true
 adb shell settings put global vendor.iop.enable_uxe 0
 adb shell settings put global running_without_sync_framework false
-adb shell setprop debug.rs.max-threads 3
+adb shell setprop debug.rs.max-threads 2
 adb shell setprop debug.hwui.force_flush_of_tiles 0
 adb shell setprop debug.hwui.force_gpu_filter_bicubic 0
 adb shell setprop debug.hwui.render_priority -3
@@ -576,7 +571,7 @@ adb shell settings put global render.enable_gpu_scaling false
 adb shell setprop debug.fps.divisor 1
 adb shell setprop debug.hwui.renderer.batch true
 adb shell settings put global vendor.display.disable_excl_rect_partial_fb 0
-adb shell settings put global vendor.display.enable_posted_start_dyn 2
+adb shell settings put global vendor.display.enable_posted_start_dyn 1
 adb shell settings put global persist.sys.force_highendgfx false
 adb shell settings put global sys.hwc.mdp_downscale_enable true
 adb shell setprop debug.renderengine.present_thread_priority normal
@@ -602,7 +597,7 @@ adb shell setprop debug.hwui.shadow_renderer off
 adb shell setprop debug.hwui.drawing_enabled true
 adb shell setprop debug.threadedOpt 0
 adb shell setprop debug.sf.set_binder_thread_rt 0
-adb shell setprop debug.sf.multithreaded_present 0
+adb shell setprop debug.sf.multithreaded_present 1
 adb shell setprop debug.hwui.render_ahead false
 adb shell setprop debug.gfx.driver 1
 adb shell settings put global persist.sys.rendercomposer.enable true
@@ -612,10 +607,12 @@ adb shell setprop debug.skia.enable_reuse_scratch_textures 1
 adb shell setprop debug.renderengine.blur_algorithm none
 adb shell setprop debug.renderengine.restore_blur_step false
 adb shell settings put global disable_window_blurs 1
-adb shell setprop debug.renderengine.capture_filename ''
-adb shell setprop debug.renderengine.graphite_preview_optin true
+adb shell "setprop debug.renderengine.capture_filename ''"
+adb shell setprop debug.renderengine.graphite_preview_optin false
 adb shell setprop debug.sf.hwc_service_name default
-adb shell setprop debug.sf.enable_hwc_vds 0
+adb shell setprop debug.sf.enable_hwc_vds 1
+adb shell setprop debug.sf.disable_hwc 0
+adb shell settings put global persist.hwc.enable_vds 1
 adb shell setprop debug.hwui.anim_pipeline adaptive
 adb shell setprop debug.sf.draw_policy defer
 adb shell setprop debug.sf.pipeline_composition_mode dynamic
@@ -692,22 +689,35 @@ adb shell settings put global android.os.adpf_platform_power_efficiency true
 adb shell settings put global vendor.power.pasr.enabled true
 adb shell settings put global vendor.pasr.activemode.enabled true
 
+adb shell settings put secure doze_enabled 1
+adb shell settings put secure doze_always_on 0
+adb shell settings put secure doze_pulse_on_pick_up 0
+adb shell settings put secure doze_pulse_on_double_tap 1
+adb shell settings put system aod_mode 1
+adb shell settings put system aod_tap_to_show_mode 1
 adb shell settings put global doze.display.supported true
-adb shell settings put global doze.pulse.notifications false
+adb shell settings put global doze.pulse.notifications true
 adb shell settings put global doze.use.accelerometer 0
 adb shell settings put global doze.pickup.vibration.threshold 2000
 adb shell settings put global doze.pulse.brightness 5
-adb shell settings put global doze.pulse.delay.in 200
-adb shell settings put global doze.pulse.duration.in 1000
-adb shell settings put global doze.pulse.duration.out 1000
-adb shell settings put global doze.pulse.duration.visible 3000
-adb shell settings put global doze.pulse.proxcheck 0
-adb shell settings put global doze.pulse.schedule 300s,900s,1800s
-adb shell settings put global doze.pulse.schedule.resets 3
+adb shell settings put global doze.pulse.delay.in 100
+adb shell settings put global doze.pulse.duration.in 300
+adb shell settings put global doze.pulse.duration.out 400
+adb shell settings put global doze.pulse.duration.visible 2000
+adb shell settings put global doze.pulse.proxcheck true
+adb shell settings put global doze.pulse.schedule 0
+adb shell settings put global doze.pulse.schedule.resets 0
 adb shell settings put global doze.pulse.sigmotion 0
 adb shell settings put global doze.shake.acc.threshold 10
 adb shell settings put global doze.vibrate.sigmotion 0
-adb shell setprop debug.doze.component 0
+adb shell "setprop debug.doze.component ''"
+adb shell settings put global light_after_inactive_to 60000
+adb shell settings put global light_idle_to 300000
+adb shell settings put global light_max_idle_to 900000
+adb shell settings put global inactive_to 1800000
+adb shell settings put global sensing_to 240000
+adb shell settings put global locating_to 30000
+adb shell settings put global motion_inactive_to 600000
 
 adb shell settings put global debug.sf.refresh 120
 adb shell settings put global sys.display-refresh 120
@@ -737,7 +747,7 @@ adb shell settings put global default_refresh_rate 60
 adb shell settings put global adaptive_refresh_rate 1
 adb shell settings put global render.max_fps 120
 adb shell settings put system peak_refresh_rate 120.0
-adb shell settings put system min_refresh_rate 0.0
+adb shell settings put system min_refresh_rate 1.0
 adb shell settings put system user_refresh_rate 120
 adb shell settings put secure user_refresh_rate 120
 adb shell setprop debug.sf.set_touch_timer_ms 200
@@ -823,7 +833,7 @@ adb shell settings put global media.stagefright.enable-record true
 adb shell settings put global media.stagefright.enable-aac true
 adb shell settings put global media.stagefright.enable-fma2dp true
 adb shell settings put global media.stagefright.enable-qcp true
-adb shell settings put global vidc.debug.perf.mode 2
+adb shell settings put global vidc.debug.perf.mode 0
 adb shell settings put global mmp.enable.3g2 true
 adb shell settings put global media.aac_51_output_enabled false
 adb shell settings put global mm.enable.smoothstreaming true
@@ -847,7 +857,6 @@ adb shell setprop debug.config.media.video.aie.support false
 adb shell setprop debug.config.media.video.frc.support false
 adb shell setprop debug.media.video.frc false
 adb shell setprop debug.media.video.vpp false
-adb shell setprop debug.stagefright.ccodec 4
 adb shell setprop debug.stagefright.omx_default_rank 256
 adb shell setprop debug.media.codec2 2
 adb shell setprop debug.stagefright.c2inputsurface 0
@@ -867,26 +876,21 @@ adb shell settings put global always_finish_activities 0
 adb shell settings put global force_background_check true
 adb shell settings put global forced_app_standby_for_small_battery_enabled false
 
+adb shell device_config put runtime_native usap_pool_enabled true
+adb shell device_config put runtime_native usap_pool_size_max 4
+adb shell device_config put runtime_native usap_pool_size_min 1
+adb shell settings put global usap_refill_threshold 2
+adb shell device_config put runtime_native usap_pool_refill_delay_ms 3000
+adb shell settings put global usap_prefer_idle true
+adb shell settings put global usap_priority_boost false
+adb shell settings put global usap_aggressive_refill false
 adb shell settings put global service.zram 0
 adb shell settings put global zram.default 0
 adb shell settings put global zram 0
 adb shell settings put global zram_enabled 0
 adb shell settings put global ram_expand_size 0
-adb shell settings put global sys.usap.enable false
-adb shell settings put global persist.sys.usap_pool_enabled true
-adb shell settings put global persist.device_config.runtime_native.usap_pool_enabled true
-adb shell settings put global persist.device_config.runtime_native.usap_pool_refill_delay_ms 3000
-adb shell settings put global persist.device_config.runtime_native.usap_pool_size_max 10
-adb shell settings put global persist.device_config.runtime_native.usap_pool_size_min 1
-adb shell settings put global persist.device_config.runtime_native.usap_refill_threshold 5
-adb shell settings put global usap_prefer_idle true
-adb shell settings put global usap_priority_boost false
-adb shell settings put global usap_aggressive_refill false
-adb shell settings put global usap_refill_threshold 0
-adb shell settings put global usap_pool_refill_delay_ms 500
-adb shell settings put global usap_pool_size_min 2
-adb shell settings put global usap_pool_size_max 4
-adb shell device_config put activity_manager use_compaction false
+adb shell device_config put activity_manager use_compaction true
+adb shell settings put global persist.device_config.activity_manager.use_compaction true
 adb shell settings put global arm64.memtag.process.system_server off
 adb shell settings put global persist.arm64.memtag.system_server off
 adb shell settings put global settings_enable_monitor_phantom_procs true
@@ -973,7 +977,7 @@ adb shell setprop debug.hwui.show_layer_bounds 0
 adb shell setprop debug.hwui.show_draw_order 0
 adb shell setprop debug.hwui.show_draw_calls 0
 adb shell setprop debug.hwui.profile.maxframes 0
-adb shell setprop debug.hwui.skp_filename ''
+adb shell "setprop debug.hwui.skp_filename ''"
 adb shell setprop debug.hwui.show_non_rect_clip hide
 adb shell setprop debug.hwui.skia_use_perfetto_track_events false
 adb shell setprop debug.hwui.skia_tracing_enabled false
@@ -1298,7 +1302,7 @@ adb shell settings put global dalvik.vm.deadlock-predict off
 adb shell settings put global dalvik.vm.verify-bytecode true
 adb shell settings put global dalvik.vm.usejit true
 adb shell settings put global dalvik.vm.usejitprofiles true
-adb shell settings put global dalvik.vm.boot-dex2oat-threads 8
+adb shell settings put global dalvik.vm.boot-dex2oat-threads 4
 adb shell settings put global dalvik.vm.dex2oat-threads 4
 adb shell settings put global dalvik.vm.image-dex2oat-threads 4
 adb shell settings put global dalvik.vm.dex2oat-thread_count 4
@@ -1342,7 +1346,7 @@ adb shell settings put global persist.sys.dalvik.vm.lib.2 libart.so
 adb shell settings put global dev.pm.precompile_layouts 1
 adb shell settings put global persist.miui.dexopt.first_use true
 adb shell settings put global enable_app_launch_jit_mode 1
-adb shell settings put global disable_compact_dex true
+adb shell settings put global disable_compact_dex false
 adb shell setprop debug.usejit true
 
 adb shell settings put global vm.min_free_kbytes 49152
@@ -1395,15 +1399,12 @@ adb shell settings put global kernel.perf_cpu_time_max_percent 5
 adb shell settings put global kernel.threads-max 65536
 adb shell settings put global kernel.pid_max 65536
 
-adb shell device_config put storage_native_boot smart_idle_maint_enabled true
 adb shell device_config put storage_native_boot charging_required true
 adb shell device_config put storage_native_boot low_battery_level 25.0
-adb shell device_config put storage_native_boot smart_idle_maint_period 60
 adb shell device_config put storage_native_boot min_gc_sleeptime 7500
 adb shell device_config put storage_native_boot dirty_reclaim_rate 0.6
 adb shell device_config put storage_native_boot segment_reclaim_weight 1.5
 adb shell device_config put storage_native_boot target_dirty_ratio 60
-adb shell device_config put storage_native_boot min_segments_threshold 1024
 adb shell device_config put storage_native_boot lifetime_threshold 70
 adb shell settings put global fs.lease-break-time 15
 adb shell settings put global fs.dir-notify-enable 0
@@ -1442,19 +1443,12 @@ adb shell settings put secure adaptive_connectivity_enabled 1
 adb shell settings put global persist.cust.tel.eons 1
 adb shell settings put global enable_cellular_on_boot 1
 adb shell settings put system wifi_assistant 0
-adb shell settings put global connectivity_metrics_buffer_size 0
-adb shell cmd connectivity set-chain3-enabled false
 adb shell settings put global wifi_coverage_extend_feature_enabled 0
 adb shell settings put global wifi_suspend_optimizations_enabled 1
 adb shell device_config put wifi high_perf_lock_deprecated true
 adb shell settings put global data_stall_cca_level_thr 88
 adb shell device_config put connectivity actively_prefer_bad_wifi 0
 adb shell settings put global tcp_default_init_rwnd 64
-adb shell settings put global tcp.buffersize.wifi 131072,262144,33554432,65536,131072,16777216
-adb shell settings put global tcp.buffersize.5g 131072,262144,33554432,65536,131072,16777216
-adb shell settings put global tcp.buffersize.nr 131072,262144,33554432,65536,131072,16777216
-adb shell settings put global tcp.buffersize.lte 131072,262144,16777216,65536,131072,8388608
-adb shell settings put global tcp.buffersize.default 131072,262144,16777216,65536,131072,8388608
 adb shell settings put global net.netfilter.nf_conntrack_tcp_timeout_established 1200
 adb shell settings put global net.netfilter.nf_conntrack_udp_timeout 30
 adb shell settings put global net.netfilter.nf_conntrack_max 65536
@@ -1496,7 +1490,7 @@ adb shell settings put global net.ipv4.tcp_retrans_collapse 0
 adb shell settings put global net.ipv4.tcp_ecn 1
 adb shell settings put global net.ipv4.tcp_tw_reuse 1
 adb shell settings put global net.ipv4.tcp_fin_timeout 15
-adb shell settings put global net.ipv4.tcp_keepalive_time 600
+adb shell settings put global net.ipv4.tcp_keepalive_time 7200
 adb shell settings put global net.ipv4.tcp_keepalive_intvl 30
 adb shell settings put global net.ipv4.tcp_keepalive_probes 5
 adb shell settings put global net.ipv4.ip_local_port_range '10240,65535'
@@ -1602,7 +1596,7 @@ adb shell settings put global sys.dfs.server.ctrl false
 adb shell settings put global persist.vendor.wifienhancelog 0
 adb shell settings put global persist.sys.wifi_track false
 adb shell settings put global persist.sys.miuitcptracker.ctrl false
-adb shell settings put global persist.vendor.wlan.multi_p2p true
+adb shell settings put global persist.vendor.wlan.multi_p2p false
 adb shell settings put global persist.vendor.wifi.country HK
 adb shell settings put global persist.vendor.wifi.reg_country HK
 adb shell settings put global wifi_country_code HK
